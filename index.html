@@ -894,27 +894,38 @@
   /* ---------- quiet click on buttons ---------- */
   var actx=null;
   var soundOn=(localStorage.getItem('ks-sound')||'on')!=='off';
-  function tick(){
+  var VOICES={
+    nav:{from:1250,to:720,dur:0.06,bp:1700,g:0.045},
+    btn:{from:980,to:600,dur:0.058,bp:1350,g:0.05},
+    send:{from:1620,to:1060,dur:0.042,bp:2100,g:0.038}
+  };
+  function tone(v,at){
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    var t=actx.currentTime+(at||0);
+    var o=actx.createOscillator(), g=actx.createGain(), f=actx.createBiquadFilter();
+    o.type='triangle';
+    o.frequency.setValueAtTime(v.from,t);
+    if(v.to!==v.from) o.frequency.exponentialRampToValueAtTime(v.to,t+v.dur*0.6);
+    f.type='bandpass'; f.frequency.value=v.bp; f.Q.value=1.1;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(v.g,t+0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+v.dur);
+    o.connect(f); f.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t+v.dur+0.02);
+  }
+  function tick(kind){
     if(!soundOn) return;
-    try{
-      actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-      if(actx.state==='suspended') actx.resume();
-      var t=actx.currentTime;
-      var o=actx.createOscillator(), g=actx.createGain(), f=actx.createBiquadFilter();
-      o.type='triangle';
-      o.frequency.setValueAtTime(1250,t);
-      o.frequency.exponentialRampToValueAtTime(720,t+0.035);
-      f.type='bandpass'; f.frequency.value=1700; f.Q.value=1.1;
-      g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(0.045,t+0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
-      o.connect(f); f.connect(g); g.connect(actx.destination);
-      o.start(t); o.stop(t+0.08);
-    }catch(e){}
+    try{ tone(VOICES[kind]||VOICES.nav,0); }catch(e){}
+  }
+  function kindFor(el){
+    if(el.closest('.chat-panel')||el.closest('.chat-launch')) return 'send';
+    if(el.classList.contains('btn')||el.classList.contains('cta')||el.classList.contains('head-cta')||el.classList.contains('store')||el.classList.contains('chip')||el.tagName==='BUTTON'||el.getAttribute('role')==='button') return 'btn';
+    return 'nav';
   }
   document.addEventListener('pointerdown',function(e){
     var el=e.target.closest?e.target.closest('a,button,[role="button"],.chip'):null;
-    if(el) tick();
+    if(el) tick(kindFor(el));
   },{passive:true});
 
   var snd=document.getElementById('sndToggle');
@@ -923,6 +934,7 @@
   if(snd) snd.addEventListener('click',function(){
     soundOn=!soundOn; try{localStorage.setItem('ks-sound',soundOn?'on':'off');}catch(e){}
     paintSnd();
+    if(soundOn) tick('btn');
   });
 
   /* ---------- chat ---------- */
