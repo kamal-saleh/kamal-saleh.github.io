@@ -79,7 +79,7 @@
     font-size:13.5px;font-weight:500;color:var(--muted);transition:color .3s ease}
   .pill a:hover{color:var(--text)}
   .pill a[aria-current="true"]{color:#fff}
-  .head-cta{display:none;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
+  .head-cta{display:none;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;white-space:nowrap;
     text-decoration:none;color:var(--text);border:1px solid var(--line-2);border-radius:999px;
     padding:9px 15px;transition:border-color .3s ease,color .3s ease,background .3s ease}
   .head-cta:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
@@ -419,8 +419,14 @@
   @media (max-width:999px){
     .brand em{display:none}
   }
+  @media (min-width:1000px) and (max-width:1179px){
+    .brand em{display:none}
+  }
   @media (max-width:759px){
     .shot-peek{display:none}
+  }
+  @media (max-width:389px){
+    .badge{font-size:10px;letter-spacing:.06em;padding:6px 11px 6px 9px;white-space:nowrap}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -461,7 +467,7 @@
       </nav>
     </div>
 
-    <a class="head-cta" href="mailto:kamal-saleh@outlook.com">Open to remote roles</a>
+    <a class="head-cta" href="mailto:kamal-saleh@outlook.com">Open to remote or on-site</a>
 
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">
       <span class="bars" aria-hidden="true"><i></i><i></i></span> MENU
@@ -486,7 +492,7 @@
     </div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <span class="badge rise" style="--d:0"><span class="dot"></span>Cairo, Egypt · open to remote</span>
+        <span class="badge rise" style="--d:0"><span class="dot"></span>Cairo, Egypt · remote or on-site</span>
         <h1 class="rise" style="--d:1">I build the systems<br>players <span class="hl">feel.</span></h1>
         <p class="lead rise" style="--d:2">Unity gameplay programmer and team lead, working in games since 2017. Interaction and inventory systems, world state, AI, and the app-side features around a game. Both of my games run in the browser — one click and you are playing.</p>
         <div class="cta rise" style="--d:3">
@@ -719,7 +725,7 @@
         <div class="reveal">
           <span class="label">06 — Contact</span>
           <h2>Let's build<br>something.</h2>
-          <p class="lede">Cairo, Egypt · open to remote. Full-time, part-time, freelance and contract.</p>
+          <p class="lede">Cairo, Egypt · remote or on-site. Full-time, part-time, freelance and contract.</p>
         </div>
         <div class="reveal contact-links">
           <a class="mail" href="mailto:kamal-saleh@outlook.com">kamal-saleh@outlook.com <span class="arw" aria-hidden="true">↗</span></a>
@@ -1011,11 +1017,11 @@
     {k:['skills','tools','stack','technologies','tech','engines'],
      a:'Unity and C# are the core, with about a year of Unreal Engine 5 and C++, plus Python. Platform side: API integration, video streaming, subscriptions, social sharing, Android and iOS builds, AR/VR. Day to day: UI Toolkit, New Input System, NavMeshAgent, Addressables, Git, Jira, Trello.'},
     {k:['contact','email','phone','whatsapp','hire','reach','talk','number'],
-     a:'Email kamal-saleh@outlook.com, phone and WhatsApp +20 102 506 2923, or LinkedIn. He is in Cairo and open to remote: full-time, part-time, freelance and contract.'},
+     a:'Email kamal-saleh@outlook.com, phone and WhatsApp +20 102 506 2923, or LinkedIn. He is in Cairo, open to remote or on-site: full-time, part-time, freelance and contract.'},
     {k:['cv','resume','pdf'],
      a:'The CV is a two-page PDF. Ask for it at kamal-saleh@outlook.com or on WhatsApp.'},
     {k:['available','availability','remote','relocate','salary','rate','start'],
-     a:'Available for full-time, part-time, freelance and contract work, remote or in Egypt. Based in Cairo.'},
+     a:'Available for full-time, part-time, freelance and contract work, remote or on-site in Egypt. Based in Cairo.'},
     {k:['steam'],
      a:'Rocketman has a playable demo on Steam; the full release is in development. The two browser games, The Last Stamp and The Quiet Shift, are on itch.io.'},
     {k:['browser','play','demo','itch','games'],
