@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamal Saleh — Unity Gameplay Programmer</title>
 <meta name="description" content="Kamal Saleh, Unity gameplay programmer. Play two of my games in the browser, and see the systems I built for Rocketman, Clocked Out, the B7 app and two published educational simulations.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#08090d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -59,6 +64,7 @@
   .brand:hover{transform:translateY(-1px)}
   .brand .mono{font-family:var(--mono);font-size:12px;color:var(--accent);
     border:1px solid var(--line-2);border-radius:7px;padding:3px 7px;letter-spacing:.06em}
+  .brand .mono-mark{width:26px;height:26px;border-radius:7px;flex:none;display:block}
   .brand em{font-style:normal;color:var(--muted);font-weight:500}
   .nav-pill-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none}
   .pill{position:relative;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;
@@ -432,7 +438,7 @@
 
 <header class="site-head" id="head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top"><span class="mono">KS</span><span>Kamal Saleh <em>/ Game Developer</em></span></a>
+    <a class="brand" href="#top"><svg class="mono-mark" viewBox="0 0 64 64" role="img" aria-label="Kamal Saleh monogram" width="26" height="26"><rect width="64" height="64" rx="14" fill="#ff6a45"/><g fill="none" stroke="#0a0b0f" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="9"><path d="M11 11 V53"/><path d="M11 30 L30 11"/><path d="M11 34 L30 53"/></g><path d="M47 19 C47 10 34 10 34 19 C34 27 46 29 46 38 C46 47 33 47 33 39" stroke-width="7.4"/></g></svg><span>Kamal Saleh <em>/ Game Developer</em></span></a>
 
     <div class="nav-pill-wrap">
       <nav class="pill" id="pillNav" aria-label="Sections">
